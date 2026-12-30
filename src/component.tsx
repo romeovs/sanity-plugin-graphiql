@@ -2,7 +2,7 @@ import {Tool, useProjectId} from 'sanity'
 import {useCallback} from 'react'
 
 import 'graphiql/graphiql.css'
-import './custom.css'
+import customCss from './custom.css?inline'
 
 import {GraphiQLToolConfig} from './types'
 import {useListGraphQLApis} from './use-list-graphql-apis'
@@ -12,6 +12,13 @@ import {ErrorBoundary} from './error-boundary'
 import {ErrorRender, ErrorMessage} from './error'
 import {GraphiQL} from './graphiql'
 import {useNamespacedStorage} from './use-namespaced-storage'
+
+// Appended after graphiql.css so these overrides win the cascade
+if (typeof document !== 'undefined') {
+  const style = document.createElement('style')
+  style.textContent = customCss
+  document.head.appendChild(style)
+}
 
 type GraphiQLToolProps = {
   tool: Tool<GraphiQLToolConfig>
